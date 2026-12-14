@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Outliers TV</title>
+<meta name="description" content="Live TV from home stations at the edge of the map, in rare languages and unexpected places.">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='12' width='56' height='40' rx='9' fill='%231c1a17'/%3E%3Crect x='10' y='18' width='36' height='28' rx='5' fill='%2311130f'/%3E%3Ccircle cx='53' cy='26' r='4' fill='%23f2a93b'/%3E%3Ccircle cx='53' cy='40' r='3' fill='%2357d68d'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' fill='%230b0b0c'/%3E%3Crect x='18' y='40' width='144' height='100' rx='22' fill='%231c1a17'/%3E%3Crect x='32' y='54' width='92' height='72' rx='12' fill='%2311130f'/%3E%3Ccircle cx='143' cy='74' r='9' fill='%23f2a93b'/%3E%3Ccircle cx='143' cy='106' r='7' fill='%2357d68d'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0b0c; --cab:#1c1a17; --cab-line:#2e2a24; --knob:#2c2924; --ink:#e9e4da; --ink-hi:#f5efe2; --mute:#9d978b; --dim:#6f6a60;
+  --amber:#f2a93b; --green:#57d68d; --teal:#8fd3c0; --red:#c8362e; --led:#ff6a3d; --off:#4a453d;
+  --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace; --sans:Archivo,system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+a{color:var(--amber)}
+.wrap{max-width:1500px;margin:0 auto;padding:24px clamp(14px,3vw,40px) 32px;display:flex;flex-direction:column;gap:20px;min-height:100vh}
+header{display:flex;align-items:center;justify-content:space-between;gap:14px 24px;flex-wrap:wrap}
+.brand{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+h1{margin:0;font-size:28px;font-weight:800;letter-spacing:.02em}
+h1 span{color:var(--amber)}
+.tag{font-family:var(--mono);font-size:13px;color:var(--mute)}
+.meta{display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-family:var(--mono);font-size:13px;color:var(--mute)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.switch{display:flex;gap:4px;background:var(--cab);padding:4px;border-radius:10px;box-shadow:inset 0 0 0 1px var(--cab-line)}
+.switch button{border:0;border-radius:7px;min-height:34px;min-width:64px;padding:0 12px;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.12em;color:#c9c2b2;background:transparent}
+.switch button[aria-pressed="true"]{background:var(--amber);color:#11100e}
+
+.stage{display:flex;gap:28px;align-items:flex-start;flex-wrap:wrap}
+.set{flex:999 1 640px;min-width:0;background:var(--cab);border-radius:26px;padding:clamp(14px,2vw,26px);box-shadow:inset 0 0 0 1px var(--cab-line),0 30px 60px rgba(0,0,0,.5)}
+body.map .set{flex:1 1 380px;max-width:520px}
+.screen{position:relative;aspect-ratio:16/9;border-radius:20px;background:#050505;overflow:hidden;box-shadow:inset 0 0 0 3px #050505}
+.screen iframe,.screen video,.screen #yt{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.screen video{object-fit:contain}
+.glass{position:absolute;inset:0;pointer-events:none;border-radius:20px;box-shadow:inset 0 0 70px rgba(0,0,0,.6);background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px)}
+.badge{display:inline-block;margin-right:8px;font-family:var(--mono);font-size:11px;font-weight:600;padding:2px 7px;border-radius:4px;letter-spacing:.06em;vertical-align:1px}
+.badge.live{background:var(--red);color:#fff}
+.badge.replay{background:var(--amber);color:#11100e}
+.badge.nosig{background:#3a3630;color:var(--ink)}
+.card{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:24px;background:#11130f;z-index:2}
+.card .big{font-size:clamp(28px,5vw,56px);font-weight:800;color:var(--ink-hi)}
+.card .sub{font-size:15px;color:#c9c2b2}
+.card .small{font-family:var(--mono);font-size:13px;color:var(--teal)}
+.static{background-color:#16160f;background-image:repeating-radial-gradient(circle at 17% 32%,rgba(255,255,255,.06) 0 1px,transparent 1px 3px),repeating-radial-gradient(circle at 71% 64%,rgba(255,255,255,.05) 0 1px,transparent 1px 4px);animation:hiss .25s steps(3) infinite}
+@keyframes hiss{0%{background-position:0 0,0 0}50%{background-position:3px 2px,-2px 1px}100%{background-position:-2px 3px,2px -2px}}
+@media (prefers-reduced-motion:reduce){.static{animation:none}}
+
+.tuner{display:flex;align-items:center;gap:16px 20px;margin-top:18px;flex-wrap:wrap}
+.led{background:#070807;border-radius:8px;padding:8px 14px;font-family:var(--mono);font-size:30px;font-weight:600;color:var(--led);letter-spacing:.08em;box-shadow:inset 0 0 0 1px #2a1d16;min-width:82px;text-align:center}
+.tuned{flex:1 1 220px;min-width:0;display:flex;flex-direction:column;gap:3px}
+.tuned .k{font-family:var(--mono);font-size:12px;color:var(--mute);letter-spacing:.12em}
+.tuned .n{font-size:19px;font-weight:600;color:var(--ink-hi)}
+.tuned .p{font-size:14px;color:#c9c2b2}
+.tuned .p b{font-weight:400;color:var(--teal)}
+.controls{display:flex;align-items:center;gap:12px}
+.rb{width:52px;height:52px;border-radius:50%;border:0;background:var(--knob);box-shadow:inset 0 -3px 0 #141210;font-size:16px;display:grid;place-items:center}
+.rb svg{width:20px;height:20px}
+.rb[aria-pressed="true"]{background:var(--amber);color:#11100e}
+.knob{width:76px;height:76px;border-radius:50%;background:var(--knob);box-shadow:inset 0 -5px 0 #141210,0 0 0 6px #23201c;position:relative;flex:none;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+.knob::after{content:"";position:absolute;left:35px;top:7px;width:6px;height:22px;border-radius:3px;background:var(--amber)}
+.status{margin-top:16px;display:flex;justify-content:space-between;gap:8px 18px;flex-wrap:wrap;font-family:var(--mono);font-size:13px;color:#c9c2b2}
+.status .s{color:var(--green)}
+.status .s.replay{color:var(--amber)}
+.status .s.off{color:var(--mute)}
+.note{margin-top:10px;font-size:14px;line-height:1.45;color:var(--mute)}
+body.map .tuned .n{font-size:17px}
+body.map .led{font-size:24px;min-width:66px}
+body.map .knob{display:none}
+
+.dial{flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:2px;max-height:calc(100vh - 120px);overflow:auto;padding-right:4px}
+body.map .dial{display:none}
+.dial h2,.mapbox h2{font-family:var(--mono);font-size:12px;font-weight:500;color:var(--mute);letter-spacing:.2em;margin:0 0 8px 6px}
+.row{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:6px 12px;border:0;border-radius:10px;background:transparent;text-align:left}
+.row:hover{background:#17150f}
+.row[aria-current="true"]{background:#24211c;box-shadow:inset 0 0 0 1px #5a4520}
+.row .c{font-family:var(--mono);font-size:13px;color:var(--dim);width:22px;flex:none}
+.lamp{width:10px;height:10px;border-radius:50%;flex:none;background:var(--off)}
+.lamp.on{background:var(--green);box-shadow:0 0 10px var(--green)}
+.lamp.soon{background:var(--amber);box-shadow:0 0 8px rgba(242,169,59,.6)}
+.row .t{flex:1;min-width:0}
+.row .t b{display:block;font-size:15px;font-weight:600;color:#f1ebde;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row.off .t b{color:#a39d90}
+.row .t span{display:block;font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .r{text-align:right;font-family:var(--mono);font-size:12px;flex:none}
+.row .r i{display:block;font-style:normal;color:var(--mute)}
+.row .r em{display:block;font-style:normal;color:var(--dim)}
+.row .r i.on{color:var(--green)}
+.row .r i.soon{color:var(--amber)}
+
+.mapbox{display:none;flex:999 1 640px;min-width:0;order:-1}
+body.map .mapbox{display:block}
+.map{position:relative;width:100%;aspect-ratio:2/1.08;min-height:320px;border-radius:22px;background:#11100e;overflow:hidden;box-shadow:inset 0 0 0 1px var(--cab-line)}
+.map canvas{position:absolute;inset:0;width:100%;height:100%}
+.pin{position:absolute;display:flex;align-items:center;gap:7px;background:transparent;border:0;padding:6px;min-height:36px;transform:translate(-50%,-50%)}
+.pin .pd{width:10px;height:10px;border-radius:50%;background:var(--off);flex:none}
+.pin.on .pd{width:13px;height:13px;background:var(--green);box-shadow:0 0 0 4px rgba(87,214,141,.2),0 0 14px var(--green)}
+.pin.soon .pd{background:var(--amber);box-shadow:0 0 0 4px rgba(242,169,59,.2)}
+.pin[aria-current="true"] .pd{outline:2px solid var(--ink-hi);outline-offset:4px}
+.pin .pl{font-family:var(--mono);font-size:12px;white-space:nowrap;color:#f1ebde;text-shadow:0 1px 2px #000,0 0 6px #000}
+.pin.off .pl{color:#8a8478}
+.pin.l{flex-direction:row-reverse}
+.pin.u{flex-direction:column-reverse;gap:2px}
+.pin.d{flex-direction:column;gap:2px}
+.tg{display:inline-block;font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.1em;padding:1px 6px;border-radius:3px;margin-left:8px;vertical-align:2px;border:1px solid currentColor;white-space:nowrap}
+.tg.edge{color:var(--teal)}.tg.tongue{color:#e59cc1}.tg.odd{color:#a9b8ff}
+.row .t b .tg{margin-left:6px}
+.pin.q .pl{display:none}
+.pin.q:hover .pl,.pin.q:focus-visible .pl,.pin.q[aria-current="true"] .pl{display:block}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-family:var(--mono);font-size:12px;color:var(--mute);margin:10px 6px 0}
+
+footer{margin-top:auto;font-family:var(--mono);font-size:12px;color:var(--dim);line-height:1.6}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+@media (max-width:820px){
+  .wrap{padding-top:16px;gap:14px}
+  h1{font-size:24px}
+  .tag{display:none}
+  .set,body.map .set{flex:1 1 100%;max-width:none;border-radius:18px}
+  .screen{border-radius:12px}
+  .glass{border-radius:12px}
+  .knob{width:60px;height:60px}.knob::after{left:27px;top:5px;height:18px}
+  .rb{width:46px;height:46px}
+  .dial{max-height:none}
+  .mapbox{order:2;flex:1 1 100%}
+  .map{aspect-ratio:auto;height:300px}
+  .pin .pl{display:none}
+  .pin[aria-current="true"] .pl,.pin.on .pl{display:block}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><h1>OUTLIERS <span>TV</span></h1><span class="tag">Home stations at the edge of the map, in rare tongues and odd spots</span></div>
+    <div class="meta">
+      <span><span class="dot" style="background:var(--green)"></span><span id="cOn">–</span> on air</span>
+      <span><span class="dot" style="background:var(--amber)"></span><span id="cSoon">–</span> within the hour</span>
+      <span id="utc">--:-- UTC</span>
+      <span class="switch" role="group" aria-label="View">
+        <button type="button" id="vDial" aria-pressed="true">DIAL</button>
+        <button type="button" id="vMap" aria-pressed="false">MAP</button>
+      </span>
+    </div>
+  </header>
+
+  <main class="stage">
+    <section class="set" aria-label="Television">
+      <div class="screen" id="screen">
+        <div id="slot"></div>
+        <div class="glass" aria-hidden="true"></div>
+      </div>
+      <div class="tuner">
+        <div class="led" id="led" aria-hidden="true">--</div>
+        <div class="tuned">
+          <span class="k"><span class="badge" id="badge" hidden></span>TUNED TO</span>
+          <span class="n" id="tName">–</span>
+          <span class="p" id="tPlace">–</span>
+        </div>
+        <div class="controls">
+          <button type="button" class="rb" id="prev" aria-label="Previous channel"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15 5 7 12l8 7z"/></svg></button>
+          <div class="knob" id="knob" aria-hidden="true"></div>
+          <button type="button" class="rb" id="next" aria-label="Next channel"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m9 5 8 7-8 7z"/></svg></button>
+          <button type="button" class="rb" id="scan" aria-label="Scan to the next station on air" title="Scan to next live station"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h3l2-5 3 10 2-5h6"/></svg></button>
+          <button type="button" class="rb" id="snd" aria-pressed="false" aria-label="Sound off. Turn sound on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10z"/><path id="sndWave" d="M16 9l5 6M21 9l-5 6"/></svg></button>
+        </div>
+      </div>
+      <div class="status"><span class="s" id="sLine">–</span><span id="sLocal">–</span></div>
+      <div class="note" id="note"></div>
+    </section>
+
+    <aside class="dial" aria-label="Channels">
+      <h2>THE DIAL · WEST TO EAST</h2>
+      <div id="rows"></div>
+    </aside>
+
+    <section class="mapbox" aria-label="Map of stations">
+      <div class="map" id="map"><canvas id="cv" aria-hidden="true"></canvas><div id="pins"></div></div>
+      <div class="legend"><span><span class="dot" style="background:var(--green)"></span>on air</span><span><span class="dot" style="background:var(--amber)"></span>within the hour</span><span><span class="dot" style="background:var(--off)"></span>off air · plays last broadcast</span><span>shading: daylight now</span><span><span class="tg edge" style="margin:0 6px 0 0">EDGE</span>remote place</span><span><span class="tg tongue" style="margin:0 6px 0 0">TONGUE</span>rare language</span><span><span class="tg odd" style="margin:0 6px 0 0">ODD SPOT</span>unexpected place</span></div>
+    </section>
+  </main>
+
+  <footer>
+    Live pictures come from each broadcaster's own YouTube channel or stream. Tags: EDGE, a remote place; TONGUE, a rare language; ODD SPOT, an unexpected place. On-air times are estimated from recent broadcasts and shown in local time. When a station is off air you see its most recent live broadcast, marked REPLAY. Keys: ← → change channel, S scan, M map.
+  </footer>
+  <p class="sr" aria-live="polite" id="live"></p>
+</div>
+
+<script>
+const STATIONS = [{"id":"uvagut","ch":"01","name":"Uvagut TV","place":"Igloolik","country":"Nunavut, Canada","lat":69.38,"lon":-81.8,"tz":"America/Iqaluit","lang":"Inuktitut / Inuinnaqtun","mode":"channel","tag":"tongue","yt_channel":"UCDexmZc8wzI8Q2SvcDBMLOg","windows":[{"days":[2,3,4,5],"utc":"18:00","min":50}],"replay":true,"ld":"l","card":"Canada’s Inuktut-language channel, run by an Inuit non-profit founded in Igloolik."},
+{"id":"coyhaique","ch":"02","name":"Coyhaique TV","place":"Coyhaique","country":"Aysén, Chile","lat":-45.57,"lon":-72.07,"tz":"America/Santiago","lang":"Spanish","mode":"channel","tag":"edge","yt_channel":"UCPpCkFlzRoe9mFAR4bLKcVQ","windows":[{"days":[1,2,3,4,5],"utc":"12:00","min":270}],"replay":true,"ld":"r","card":"Weekday morning show from Aysén, in Chilean Patagonia. A local web-streaming outlet."},
+{"id":"telearuba","ch":"03","name":"Telearuba","place":"Oranjestad","country":"Aruba","lat":12.52,"lon":-70.03,"tz":"America/Aruba","lang":"Papiamento","mode":"channel","tag":"tongue","yt_channel":"UCBLSpFBLddt-sfMBSQZS1Nw","windows":[{"days":[2,3,4,5,6],"utc":"00:00","min":30}],"replay":true,"card":"Aruba’s broadcaster. Telenoticia, the evening news in Papiamento, streams live on weeknights."},
+{"id":"cbcnorth","ch":"04","name":"CBC North","place":"Iqaluit","country":"Nunavut, Canada","lat":63.75,"lon":-68.52,"tz":"America/Iqaluit","lang":"English / Inuktitut","mode":"video","tag":"edge","yt_video":"KK-o-idbQho","yt_channel":"UCpzH4FR5BRq5L_CejdDrW2A","always":true,"replay":true,"ld":"d","card":"CBC’s round-the-clock northern news feed, from Iqaluit, Yellowknife and Whitehorse."},
+{"id":"fueguina","ch":"05","name":"TV Pública Fueguina","place":"Ushuaia","country":"Tierra del Fuego, Argentina","lat":-54.8,"lon":-68.3,"tz":"America/Argentina/Ushuaia","lang":"Spanish","mode":"channel","tag":"edge","yt_channel":"UCCFKUBNqgjkHGYgfviH_Czw","windows":[{"days":[1,2,3,4,5],"utc":"23:00","min":60}],"replay":true,"ld":"r"},
+{"id":"knr1","ch":"06","name":"KNR1","place":"Nuuk","country":"Greenland","lat":64.18,"lon":-51.72,"tz":"America/Nuuk","lang":"Kalaallisut / Danish","mode":"video","tag":"edge","yt_video":"xP4IQFTgVQU","yt_channel":"UCIjOAtv53RHerlfl98fZmcQ","always":true,"replay":true,"card":"Greenland’s public broadcaster. Some programmes are blocked outside Greenland for rights reasons."},
+{"id":"knr2","ch":"07","name":"KNR2","place":"Nuuk","country":"Greenland","lat":64.18,"lon":-51.72,"tz":"America/Nuuk","lang":"Kalaallisut / Danish","mode":"video","tag":"edge","yt_video":"EKO4NOyPjPA","yt_channel":"UCIjOAtv53RHerlfl98fZmcQ","always":true,"replay":true,"card":"KNR’s second channel: events, parliament and repeats. Some programmes may be blocked abroad."},
+{"id":"rtpacores","ch":"08","name":"RTP Açores","place":"Ponta Delgada","country":"Azores, Portugal","lat":37.74,"lon":-25.67,"tz":"Atlantic/Azores","lang":"Portuguese","mode":"channel","tag":"edge","yt_channel":"UCJsOzNWWAJ7BDuVFE8OLCZA","windows":[{"days":[2],"utc":"21:40","min":135}],"replay":true,"card":"RTP’s Azores channel. Live on Tuesday evenings and some weekends."},
+{"id":"tcv","ch":"09","name":"TCV","place":"Praia","country":"Cape Verde","lat":14.93,"lon":-23.51,"tz":"Atlantic/Cape_Verde","lang":"Portuguese / Kriolu","mode":"channel","tag":"edge","yt_channel":"UCE8NLIaNMwDy-LKUTcCU-5g","windows":[{"days":[0,1,2,3,4,5,6],"utc":"14:00","min":70},{"days":[0,1,2,3,4,5,6],"utc":"21:00","min":75}],"replay":true},
+{"id":"kvf","ch":"10","name":"KVF","place":"Tórshavn","country":"Faroe Islands","lat":62.01,"lon":-6.77,"tz":"Atlantic/Faroe","lang":"Faroese","mode":"hls","tag":"edge","hls":"https://w-live-edge1.kringvarp.fo/uttanlands/_definst_/smil:uttanlands.smil/playlist.m3u8","always":true,"card":"Faroese public TV, international feed. Station’s own stream."},
+{"id":"etb1","ch":"11","name":"ETB1 ON","place":"Bilbao","country":"Basque Country, Spain","lat":43.26,"lon":-2.93,"tz":"Europe/Madrid","lang":"Basque","mode":"video","tag":"tongue","yt_video":"5nfH4RVu4fc","yt_channel":"UCOHCRQDAr9HC5d59XvziJFQ","always":true,"replay":true,"ld":"l","card":"EITB’s Basque-language channel. Basque is a language isolate, related to no other living language."},
+{"id":"andorra","ch":"12","name":"Andorra TV","place":"Andorra la Vella","country":"Andorra","lat":42.51,"lon":1.53,"tz":"Europe/Andorra","lang":"Catalan","mode":"hls","tag":"odd","hls":"https://livesg1.rtva.hiway.media/11a6d6f4-ee13-47c7-9c27-7313cf5424e2/manifest.m3u8","always":true,"q":true,"card":"Andorra’s public broadcaster, in Catalan. Station’s own stream."},
+{"id":"omrop","ch":"13","name":"Omrop Fryslân","place":"Leeuwarden","country":"Friesland, Netherlands","lat":53.2,"lon":5.8,"tz":"Europe/Amsterdam","lang":"West Frisian / Dutch","mode":"hls","tag":"tongue","hls":"https://s-d15f8b0b.b.cdn.bluebillywig.com/live/omropfryslan/f8f68bd5/index.m3u8","always":true,"ld":"r","card":"Friesland’s regional broadcaster, in West Frisian. Station’s own stream; may be off air at times."},
+{"id":"tvmonaco","ch":"14","name":"TV Monaco","place":"Monaco","country":"Monaco","lat":43.74,"lon":7.42,"tz":"Europe/Monaco","lang":"French","mode":"hls","tag":"odd","hls":"https://production-fast-mcrtv.content.okast.tv/channels/2116dc08-1959-465d-857f-3619daefb66b/b702b2b9-aebd-436c-be69-2118f56f3d86/master.m3u8","always":true,"q":true,"card":"The principality’s own channel. Station’s own stream."},
+{"id":"vatican","ch":"15","name":"Vatican Media","place":"Vatican City","country":"Holy See","lat":41.9,"lon":12.45,"tz":"Europe/Rome","lang":"Italian / various","mode":"video","tag":"odd","yt_video":"r6_6NNEwFgg","yt_channel":"UC7E-LYc1wivk33iyt5bR5zQ","always":true,"replay":true,"q":true,"card":"The Holy See’s own feed: papal events, Masses and St Peter’s Square. Vatican Media restricts reuse of its images; this is their own player."},
+{"id":"telefriuli","ch":"16","name":"Telefriuli","place":"Udine","country":"Friuli, Italy","lat":46.06,"lon":13.24,"tz":"Europe/Rome","lang":"Italian / Friulian","mode":"hls","tag":"tongue","hls":"https://5757bf2aa08e42248fb9b9d620f5d900.msvdn.net/live/S11646715/pE3ax0lT0rBd/playlist.m3u8","always":true,"q":true,"card":"Friuli’s regional channel, mostly in Italian with some Friulian. Station’s own stream."},
+{"id":"grt","ch":"17","name":"GRT","place":"Comrat","country":"Gagauzia, Moldova","lat":46.3,"lon":28.66,"tz":"Europe/Chisinau","lang":"Gagauz / Russian / Romanian","mode":"channel","tag":"odd","yt_channel":"UCpCTqP19uRb7wqx6WBn0owA","windows":[{"days":[1,2,3,4,5],"utc":"12:00","min":55}],"replay":true,"card":"Public broadcaster of Gagauzia, a Turkic-speaking autonomous region of Moldova. Weekday studio show at lunchtime."},
+{"id":"zbc","ch":"18","name":"ZBC","place":"Zanzibar City","country":"Zanzibar, Tanzania","lat":-6.16,"lon":39.19,"tz":"Africa/Dar_es_Salaam","lang":"Swahili","mode":"channel","tag":"edge","yt_channel":"UC7TIgRs46Y-1R7tGLWytiKg","windows":[{"days":[0,1,2,3,4,5,6],"utc":"03:00","min":180},{"days":[0,1,2,3,4,5,6],"utc":"10:00","min":55},{"days":[0,1,2,3,4,5,6],"utc":"13:00","min":100},{"days":[0,1,2,3,4,5,6],"utc":"15:00","min":60},{"days":[0,1,2,3,4,5,6],"utc":"17:15","min":60}],"replay":true,"ld":"l"},
+{"id":"rtd","ch":"19","name":"RTD","place":"Djibouti City","country":"Djibouti","lat":11.59,"lon":43.15,"tz":"Africa/Djibouti","lang":"French / Somali / Afar / Arabic","mode":"video","tag":"odd","yt_video":"LbUB5TJlkDg","yt_channel":"UCB0NxICFmGabAalD46J2i4A","always":true,"replay":true,"card":"Djibouti’s national public broadcaster, streaming around the clock."},
+{"id":"ishtar","ch":"20","name":"Ishtar TV","place":"Ankawa","country":"Kurdistan Region, Iraq","lat":36.23,"lon":43.99,"tz":"Asia/Baghdad","lang":"Syriac (Neo-Aramaic) / Arabic / Kurdish","mode":"hls","tag":"tongue","hls":"https://stream.ishtartv.com/live/iShtarHD/playlist.m3u8","always":true,"card":"Assyrian channel from Ankawa, near Erbil, in Syriac (Neo-Aramaic) and other languages. Slow to tune in."},
+{"id":"mayotte","ch":"21","name":"Mayotte la 1ère","place":"Mamoudzou","country":"Mayotte","lat":-12.78,"lon":45.23,"tz":"Indian/Mayotte","lang":"French / Shimaore","mode":"channel","tag":"edge","yt_channel":"UCBpatvFjRRxFt03q8tNf7UA","windows":[{"days":[1,2,3,4,5],"utc":"04:00","min":57}],"replay":true,"ld":"r"},
+{"id":"sever","ch":"22","name":"Sever TV","place":"Naryan-Mar","country":"Nenets Okrug, Russia","lat":67.64,"lon":53.0,"tz":"Europe/Moscow","lang":"Russian / Nenets","mode":"hls","tag":"edge","hls":"https://2vko9pchwon.a.trbcdn.net/livemaster/8ilgc_cw63ucn03p.smil/playlist.m3u8","always":true,"card":"Local TV for the Nenets Autonomous Okrug, on the Barents Sea. Station’s own stream."},
+{"id":"mbc","ch":"23","name":"MBC","place":"Port Louis","country":"Mauritius","lat":-20.16,"lon":57.5,"tz":"Indian/Mauritius","lang":"French / Creole","mode":"channel","tag":"edge","yt_channel":"UCahkGh2kwtpnZQTtcJECxOQ","windows":[{"days":[0,1,2,3,4,5,6],"utc":"15:30","min":35}],"replay":true},
+{"id":"psm","ch":"24","name":"PSM News","place":"Malé","country":"Maldives","lat":4.18,"lon":73.51,"tz":"Indian/Maldives","lang":"Dhivehi / English","mode":"channel","tag":"edge","yt_channel":"UCPbslqG3viZRaA8ARsk6yBg","windows":[{"days":[0,1,2,3,4,5,6],"utc":"03:30","min":25},{"days":[0,1,2,3,4,5,6],"utc":"08:00","min":25},{"days":[0,1,2,3,4,5,6],"utc":"09:00","min":25},{"days":[0,1,2,3,4,5,6],"utc":"14:00","min":90},{"days":[0,1,2,3,4,5,6],"utc":"16:00","min":25},{"days":[0,1,2,3,4,5,6],"utc":"17:00","min":25},{"days":[0,1,2,3,4,5,6],"utc":"19:00","min":25}],"replay":true},
+{"id":"bbs","ch":"25","name":"BBS","place":"Thimphu","country":"Bhutan","lat":27.47,"lon":89.64,"tz":"Asia/Thimphu","lang":"Dzongkha / English","mode":"channel","tag":"edge","yt_channel":"UCzZIEQX2fWAmsvztJjIb7eA","windows":[{"days":[0,1,2,3,4,5,6],"utc":"12:00","min":300}],"replay":true,"ld":"l"},
+{"id":"xizang","ch":"26","name":"Xizang TV (Tibetan)","place":"Lhasa","country":"Tibet (Xizang), China","lat":29.65,"lon":91.12,"tz":"Asia/Shanghai","lang":"Tibetan","mode":"hls","tag":"tongue","hls":"https://live.vtibet.cn/live/ZYWS20261016.stream.m3u8","always":true,"ld":"u","card":"Tibetan-language channel of the Chinese state broadcaster in Tibet (Xizang)."},
+{"id":"ddandaman","ch":"27","name":"DD Andaman","place":"Sri Vijaya Puram","country":"Andaman & Nicobar Islands, India","lat":11.62,"lon":92.73,"tz":"Asia/Kolkata","lang":"Hindi","mode":"channel","tag":"edge","yt_channel":"UC7M7HberHiSWJeSe8MEg94w","windows":[{"days":[1,3,5],"utc":"12:30","min":30}],"replay":true,"ld":"r","card":"Doordarshan’s Andaman & Nicobar station. Live phone-in shows three evenings a week."},
+{"id":"ddnagaland","ch":"28","name":"DD Nagaland","place":"Kohima","country":"Nagaland, India","lat":25.67,"lon":94.11,"tz":"Asia/Kolkata","lang":"English / Nagamese / Hindi","mode":"hls","tag":"edge","hls":"https://d2lk5u59tns74c.cloudfront.net/out/v1/29c92e0bef954a6d9b0908d1be29c1f0/index.m3u8","always":true,"ld":"r"},
+{"id":"mnb","ch":"29","name":"MNB","place":"Ulaanbaatar","country":"Mongolia","lat":47.92,"lon":106.92,"tz":"Asia/Ulaanbaatar","lang":"Mongolian","mode":"channel","tag":"edge","yt_channel":"UCwtT_d7LZ8BJpiDXHV5RaAw","windows":[{"days":[0,1,2,3,4,5,6],"utc":"12:00","min":60}],"replay":true},
+{"id":"arigus","ch":"30","name":"Arig Us","place":"Ulan-Ude","country":"Buryatia, Russia","lat":51.83,"lon":107.6,"tz":"Asia/Irkutsk","lang":"Russian","mode":"channel","tag":"edge","yt_channel":"UCSmLvCzfixngrlFM6p2SQIA","windows":[{"days":[1,2,3,4,5],"utc":"11:30","min":27}],"replay":true,"ld":"u","card":"Buryatia’s channel from Ulan-Ude, east of Lake Baikal. Weekday evening news, in Russian."},
+{"id":"titv","ch":"31","name":"Taiwan Indigenous TV","place":"Taipei","country":"Taiwan","lat":25.03,"lon":121.56,"tz":"Asia/Taipei","lang":"Mandarin / Indigenous languages","mode":"hls","tag":"tongue","hls":"https://streamipcfapp.akamaized.net/live/_definst_/live_720/key_b1500.m3u8","always":true,"card":"Taiwan Indigenous Television, in Mandarin and the languages of Taiwan’s Indigenous peoples. Station’s own stream."},
+{"id":"nvk","ch":"32","name":"NVK Sakha","place":"Yakutsk","country":"Sakha Republic, Russia","lat":62.03,"lon":129.73,"tz":"Asia/Yakutsk","lang":"Sakha / Russian","mode":"hls","tag":"tongue","hls":"https://live-saha.cdnvideo.ru/saha/saha/playlist.m3u8","always":true,"card":"The Sakha Republic’s own broadcaster, in Sakha and Russian. Station’s own stream."},
+{"id":"kuam","ch":"33","name":"KUAM","place":"Hagåtña","country":"Guam","lat":13.47,"lon":144.75,"tz":"Pacific/Guam","lang":"English","mode":"channel","tag":"edge","yt_channel":"UCew_4g9aQ7xi1iGQOgHaYtQ","windows":[{"days":[1,2,3,4,5],"utc":"08:00","min":60},{"days":[6],"utc":"08:00","min":30}],"replay":true},
+{"id":"emtv","ch":"34","name":"EMTV","place":"Port Moresby","country":"Papua New Guinea","lat":-9.44,"lon":147.18,"tz":"Pacific/Port_Moresby","lang":"English","mode":"channel","tag":"edge","yt_channel":"UCuY44m-cD124oITaNkBtsLA","windows":[{"days":[0,1,2,3,4,5,6],"utc":"08:00","min":60}],"replay":true,"ld":"l"},
+{"id":"tvwan","ch":"35","name":"TVWAN","place":"Port Moresby","country":"Papua New Guinea","lat":-9.44,"lon":147.18,"tz":"Pacific/Port_Moresby","lang":"English / Tok Pisin","mode":"channel","tag":"edge","yt_channel":"UCPLECk9Uw7HATirXNnPr6lw","windows":[{"days":[1,2,3,4,5],"utc":"02:00","min":12},{"days":[0,1,2,3,4,5,6],"utc":"08:00","min":45}],"replay":true,"ld":"l"},
+{"id":"caledonia","ch":"36","name":"Caledonia","place":"Koné","country":"New Caledonia (Province Nord)","lat":-21.06,"lon":164.85,"tz":"Pacific/Noumea","lang":"French","mode":"channel","tag":"edge","yt_channel":"UCdX2FGu9cQ0HwKRnymkulcw","windows":[{"days":[1,2,3,4,5],"utc":"07:00","min":20}],"replay":true,"ld":"d","card":"Province Nord’s channel, broadcasting from Koné. Has faced funding crises; live news paused since early December 2026."},
+{"id":"vbtc","ch":"37","name":"VBTC","place":"Port Vila","country":"Vanuatu","lat":-17.73,"lon":168.32,"tz":"Pacific/Efate","lang":"Bislama / English / French","mode":"channel","tag":"edge","yt_channel":"UC_vbZMXxht-JlfypSW6vBsQ","windows":[{"days":[1,2,3,4,5],"utc":"01:00","min":8},{"days":[1,2,3,4,5],"utc":"08:00","min":22}],"replay":true,"ld":"u"}];
+
+const $ = id => document.getElementById(id);
+const store = {get(k){try{return localStorage.getItem('otv.'+k)}catch(e){return null}}, set(k,v){try{localStorage.setItem('otv.'+k,v)}catch(e){}}};
+const TAGS = {edge:'EDGE', tongue:'TONGUE', odd:'ODD SPOT'};
+const tg = s => `<span class="tg ${s.tag}" title="${s.tag==='edge'?'Remote place':s.tag==='tongue'?'Rare language':'Unexpected place'}">${TAGS[s.tag]}</span>`;
+let cur = Math.max(0, STATIONS.findIndex(s => s.id === store.get('st')));
+let sound = false, token = 0, ytReady = false, ytQueue = [], player = null, hls = null, watchdog = null;
+
+// ---------- schedule ----------
+function windowsAround(s, now){
+  // yields [start,end] Date pairs for windows starting from 1 day back to 8 days ahead
+  const out = [];
+  if(!s.windows) return out;
+  const base = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+  for(let d=-1; d<=8; d++){
+    const day = new Date(base + d*864e5);
+    for(const w of s.windows){
+      if(!w.days.includes(day.getUTCDay())) continue;
+      const [h,m] = w.utc.split(':').map(Number);
+      const a = new Date(day.getTime() + (h*60+m)*6e4);
+      out.push([a, new Date(a.getTime()+w.min*6e4)]);
+    }
+  }
+  return out.sort((x,y)=>x[0]-y[0]);
+}
+function state(s, now=new Date()){
+  if(s.always) return {k:'on'};
+  const ws = windowsAround(s, now);
+  const live = ws.find(([a,b]) => a<=now && now<b);
+  if(live) return {k:'on', until: live[1]};
+  const nx = ws.find(([a]) => a>now);
+  if(nx && nx[0]-now <= 36e5) return {k:'soon', next:nx[0]};
+  return {k:'off', next: nx ? nx[0] : null};
+}
+const wd = (d, tz) => new Intl.DateTimeFormat('en-GB',{weekday:'short',timeZone:tz}).format(d);
+const fmtLocal = (d, tz, opt) => new Intl.DateTimeFormat('en-GB', Object.assign({hour:'2-digit', minute:'2-digit', hour12:false, timeZone:tz}, opt||{})).format(d);
+function rel(ms){ const m = Math.round(ms/6e4); if(m<60) return m+' min'; const h=Math.floor(m/60), r=m%60; if(h<48) return h+'h'+(r?' '+r+'m':''); return Math.round(h/24)+' days'; }
+function nextLabel(s, st, now){
+  if(!st.next) return 'Schedule unknown';
+  const sameDay = wd(st.next, s.tz) === wd(now, s.tz) && st.next-now < 864e5;
+  return (sameDay ? '' : wd(st.next, s.tz)+' ') + fmtLocal(st.next, s.tz);
+}
+
+// ---------- dial ----------
+function buildRows(){
+  const now = new Date();
+  let on=0, soon=0;
+  $('rows').innerHTML = '';
+  STATIONS.forEach((s,i) => {
+    const st = state(s, now); if(st.k==='on') on++; if(st.k==='soon') soon++;
+    const b = document.createElement('button');
+    b.type='button'; b.className='row '+st.k; b.setAttribute('aria-current', i===cur);
+    const tag = st.k==='on' ? 'ON AIR' : st.k==='soon' ? 'in '+rel(st.next-now) : (s.mode==='hls' ? 'no signal' : 'next '+nextLabel(s, st, now));
+    b.innerHTML = `<span class="c">${s.ch}</span><span class="lamp ${st.k}"></span><span class="t"><b>${s.name}${tg(s)}</b><span>${s.place}, ${s.country}</span></span><span class="r"><i class="${st.k}">${tag}</i><em>${fmtLocal(now, s.tz)}</em></span>`;
+    b.setAttribute('aria-label', `Channel ${s.ch}, ${s.name}, ${s.place}. ${st.k==='on'?'On air':tag}`);
+    b.onclick = () => tune(i, true);
+    $('rows').appendChild(b);
+  });
+  $('cOn').textContent = on; $('cSoon').textContent = soon;
+  $('utc').textContent = now.toISOString().slice(11,16)+' UTC';
+}
+
+// ---------- map ----------
+const LON0=-112, LON1=186, LAT0=79, LAT1=-62;
+const px = (lon,lat,w,h) => [ (lon-LON0)/(LON1-LON0)*w, (LAT0-lat)/(LAT0-LAT1)*h ];
+function drawMap(){
+  const cv=$('cv'), box=$('map'); if(!box.offsetWidth) return;
+  const w=box.clientWidth, h=box.clientHeight, dpr=Math.min(2,window.devicePixelRatio||1);
+  cv.width=w*dpr; cv.height=h*dpr; const g=cv.getContext('2d'); g.scale(dpr,dpr);
+  const now=new Date(), doy=(now-Date.UTC(now.getUTCFullYear(),0,0))/864e5;
+  const dec=-23.44*Math.cos(2*Math.PI/365*(doy+10))*Math.PI/180;
+  const sunLon=-15*(now.getUTCHours()+now.getUTCMinutes()/60-12);
+  const step=6;
+  for(let y=0;y<h;y+=step){ const lat=(LAT0-(y+step/2)/h*(LAT0-LAT1))*Math.PI/180;
+    for(let x=0;x<w;x+=step){ const lon=LON0+(x+step/2)/w*(LON1-LON0);
+      const alt=Math.asin(Math.sin(lat)*Math.sin(dec)+Math.cos(lat)*Math.cos(dec)*Math.cos((lon-sunLon)*Math.PI/180))*180/Math.PI;
+      const a=Math.max(0,Math.min(1,(alt+6)/8));
+      if(a>0){ g.fillStyle=`rgba(242,169,59,${(0.075*a).toFixed(3)})`; g.fillRect(x,y,step,step); } } }
+  g.strokeStyle='#1f1d19'; g.lineWidth=1;
+  for(let lon=-90;lon<=180;lon+=30){ const [x]=px(lon,0,w,h); g.beginPath(); g.moveTo(x+.5,0); g.lineTo(x+.5,h); g.stroke(); }
+  for(let lat=60;lat>=-60;lat-=30){ const [,y]=px(0,lat,w,h); g.strokeStyle=lat===0?'#2a2620':'#1f1d19'; g.beginPath(); g.moveTo(0,y+.5); g.lineTo(w,y+.5); g.stroke(); }
+  buildPins(w,h);
+}
+function buildPins(w,h){
+  const now=new Date(); const groups={};
+  STATIONS.forEach((s,i)=>{ const k=s.lat+','+s.lon; (groups[k]=groups[k]||[]).push(i); });
+  const pins=$('pins'); pins.innerHTML='';
+  Object.values(groups).forEach(ix=>{
+    const sts=ix.map(i=>state(STATIONS[i],now));
+    const best=ix[sts.findIndex(x=>x.k==='on')] ?? ix[sts.findIndex(x=>x.k==='soon')] ?? ix[0];
+    const k=state(STATIONS[best],now).k, s=STATIONS[best];
+    const [x,y]=px(s.lon,s.lat,w,h);
+    const b=document.createElement('button'); b.type='button';
+    const dir = s.ld || ix.map(i=>STATIONS[i].ld).find(Boolean) || 'r';
+    b.className='pin '+k+' '+dir+(ix.some(i=>STATIONS[i].q)?' q':''); b.style.left=x+'px'; b.style.top=y+'px';
+    // keep the dot on the coordinate: shift box so the dot centre sits at (x,y)
+    const shift = {r:'translate(-11px,-50%)', l:'translate(calc(-100% + 11px),-50%)', u:'translate(-50%,calc(-100% + 11px))', d:'translate(-50%,-11px)'}[dir];
+    b.style.transform=shift;
+    b.setAttribute('aria-current', ix.includes(cur));
+    b.setAttribute('aria-label', ix.map(i=>STATIONS[i].name).join(' and ')+', '+s.place);
+    b.innerHTML=`<span class="pd"></span><span class="pl">${s.place}</span>`;
+    b.onclick=()=>tune(ix.includes(cur) && ix.length>1 ? ix[(ix.indexOf(cur)+1)%ix.length] : best, true);
+    pins.appendChild(b);
+  });
+}
+
+// ---------- players ----------
+window.onYouTubeIframeAPIReady = () => { ytReady=true; ytQueue.splice(0).forEach(f=>f()); };
+function whenYT(f){ ytReady ? f() : ytQueue.push(f); }
+function teardown(){
+  clearTimeout(watchdog);
+  if(player){ try{player.destroy()}catch(e){} player=null; }
+  if(hls){ try{hls.destroy()}catch(e){} hls=null; }
+  $('slot').innerHTML='';
+}
+function setBadge(kind,text){ const b=$('badge'); b.className='badge '+kind; b.textContent=text; b.hidden=!text; }
+function showCard(s, line, cls){
+  const c=document.createElement('div'); c.className='card '+(cls||'');
+  c.innerHTML=`<div class="small">${line}</div><div class="big">${s.name}</div><div class="sub">${s.place}, ${s.country}</div>`;
+  $('slot').appendChild(c); return c;
+}
+function ytSrc(path, extra){
+  const p=new URLSearchParams(Object.assign({autoplay:'1', mute:sound?'0':'1', playsinline:'1', rel:'0', enablejsapi:'1', origin:location.origin}, extra||{}));
+  return 'https://www.youtube.com/embed/'+path+'?'+p;
+}
+function mountYT(src, my, onFail, onPlay){
+  const f=document.createElement('iframe'); f.id='yt'; f.src=src; f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen=true; f.title='Live picture'; f.referrerPolicy='strict-origin-when-cross-origin';
+  $('slot').appendChild(f);
+  const loading = showCard(STATIONS[cur], 'TUNING…', 'static');
+  let started=false;
+  watchdog=setTimeout(()=>{ if(my===token && !started) onFail('timeout'); }, 14000);
+  whenYT(()=>{
+    if(my!==token) return;
+    player=new YT.Player('yt',{events:{
+      onReady:e=>{ if(sound){ try{e.target.unMute()}catch(_){} } },
+      onStateChange:e=>{ if(my!==token) return; if(e.data===1||e.data===3){ if(!started){ started=true; clearTimeout(watchdog); loading.remove(); onPlay&&onPlay(); } } },
+      onError:e=>{ if(my===token && !started){ clearTimeout(watchdog); onFail('err'+e.data); } }
+    }});
+  });
+}
+function playReplay(s, my, reason){
+  teardown(); token=my;
+  if(!s.replay || !s.yt_channel){ noSignal(s, my); return; }
+  setBadge('replay','REPLAY');
+  mountYT(ytSrc('videoseries',{list:'UULV'+s.yt_channel.slice(2)}), my, ()=>noSignal(s,my), ()=>{
+    let t=''; try{ t=player.getVideoData().title||''; }catch(e){}
+    updateStatus(s, {replayTitle:t});
+  });
+  updateStatus(s, {replay:true});
+}
+function noSignal(s, my){
+  if(my!==token) return;
+  teardown(); token=my;
+  setBadge('nosig','NO SIGNAL');
+  showCard(s, 'NO SIGNAL · TRY ANOTHER CHANNEL', 'static');
+  updateStatus(s, {nosig:true});
+}
+function playHLS(s, my){
+  setBadge('live','LIVE');
+  const v=document.createElement('video'); v.muted=!sound; v.autoplay=true; v.playsInline=true; v.controls=false; v.setAttribute('playsinline','');
+  $('slot').appendChild(v);
+  const loading=showCard(s,'TUNING…','static');
+  let started=false;
+  const ok=()=>{ if(my===token && !started){ started=true; clearTimeout(watchdog); loading.remove(); } };
+  v.addEventListener('playing', ok);
+  watchdog=setTimeout(()=>{ if(my===token && !started) noSignal(s,my); }, 30000);
+  const go=()=>{
+    if(my!==token) return;
+    if(window.Hls && Hls.isSupported()){
+      hls=new Hls({lowLatencyMode:false, maxBufferLength:20});
+      hls.on(Hls.Events.ERROR,(e,d)=>{ if(d.fatal && my===token && !started) noSignal(s,my); });
+      hls.loadSource(s.hls); hls.attachMedia(v);
+      hls.on(Hls.Events.MANIFEST_PARSED,()=>v.play().catch(()=>{ v.muted=true; v.play().catch(()=>{}); }));
+    } else if(v.canPlayType('application/vnd.apple.mpegurl')){
+      v.src=s.hls; v.play().catch(()=>{ v.muted=true; v.play().catch(()=>{}); });
+      v.addEventListener('error',()=>{ if(my===token) noSignal(s,my); });
+    } else noSignal(s,my);
+  };
+  if(window.Hls || document.createElement('video').canPlayType('application/vnd.apple.mpegurl')) go();
+  else loadScript('https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.13/hls.min.js').then(go, ()=>noSignal(s,my));
+}
+function loadScript(src){ return new Promise((res,rej)=>{ const x=document.createElement('script'); x.src=src; x.onload=res; x.onerror=rej; document.head.appendChild(x); }); }
+
+function tune(i, user){
+  cur=(i+STATIONS.length)%STATIONS.length; const s=STATIONS[cur]; store.set('st', s.id);
+  teardown(); const my=++token;
+  $('led').textContent=s.ch;
+  $('tName').innerHTML=s.name+tg(s);
+  $('tPlace').innerHTML=`${s.place}, ${s.country} · <b>${s.lang}</b>`;
+  $('knob').style.transform=`rotate(${(cur/(STATIONS.length-1))*270-135}deg)`;
+  $('note').textContent=s.card||'';
+  const st=state(s);
+  if(s.mode==='hls'){ playHLS(s,my); updateStatus(s,{}); }
+  else if(st.k==='on'){
+    setBadge('live','LIVE');
+    const src = s.mode==='video' ? ytSrc(s.yt_video) : ytSrc('live_stream',{channel:s.yt_channel});
+    mountYT(src, my, ()=>playReplay(s,my,'fail'));
+    updateStatus(s,{});
+  } else playReplay(s,my,'off');
+  buildRows(); if(document.body.classList.contains('map')) buildPins($('map').clientWidth,$('map').clientHeight);
+  if(user){ $('live').textContent=`Channel ${s.ch}, ${s.name}, ${s.place}`; const r=$('rows').children[cur]; r && r.scrollIntoView({block:'nearest'}); }
+}
+function updateStatus(s, o){
+  const now=new Date(), st=state(s,now), line=$('sLine');
+  line.className='s';
+  if(o.nosig){ line.classList.add('off'); line.textContent = s.mode==='hls' ? 'No signal: the station’s stream is down or off air' : 'No signal'; }
+  else if(o.replay || o.replayTitle!==undefined){
+    line.classList.add('replay');
+    const nx = st.k==='on' ? 'live now, picture unavailable' : (st.next ? 'live again '+nextLabel(s,st,now)+' local (in '+rel(st.next-now)+')' : '');
+    line.textContent = 'Replay'+(o.replayTitle?' · '+o.replayTitle:'')+(nx?' · '+nx:'');
+  }
+  else if(s.mode==='hls') line.textContent='Live · station’s own stream';
+  else if(s.always) line.textContent='Live · on air around the clock';
+  else line.textContent='Live'+(st.until?' · until about '+fmtLocal(st.until,s.tz)+' local':'');
+  $('sLocal').textContent=wd(now,s.tz)+' '+fmtLocal(now,s.tz)+' in '+s.place;
+}
+
+// ---------- controls ----------
+function scan(){ const now=new Date(); for(let k=1;k<=STATIONS.length;k++){ const j=(cur+k)%STATIONS.length; if(state(STATIONS[j],now).k==='on'){ tune(j,true); return; } } }
+function setSound(on){
+  sound=on; const b=$('snd'); b.setAttribute('aria-pressed',on); b.setAttribute('aria-label', on?'Sound on. Turn sound off':'Sound off. Turn sound on');
+  $('sndWave').setAttribute('d', on?'M16 8a5 5 0 0 1 0 8M18.5 5.5a8.5 8.5 0 0 1 0 13':'M16 9l5 6M21 9l-5 6');
+  if(player){ try{ on?player.unMute():player.mute(); }catch(e){} }
+  const v=$('slot').querySelector('video'); if(v){ v.muted=!on; if(on) v.play().catch(()=>{}); }
+}
+function setView(m){
+  document.body.classList.toggle('map', m==='map'); store.set('view', m);
+  $('vMap').setAttribute('aria-pressed', m==='map'); $('vDial').setAttribute('aria-pressed', m!=='map');
+  if(m==='map') requestAnimationFrame(drawMap);
+}
+$('prev').onclick=()=>tune(cur-1,true);
+$('next').onclick=()=>tune(cur+1,true);
+$('scan').onclick=scan;
+$('snd').onclick=()=>setSound(!sound);
+$('vDial').onclick=()=>setView('dial');
+$('vMap').onclick=()=>setView('map');
+document.addEventListener('keydown',e=>{
+  if(e.target.closest('input,textarea')||e.metaKey||e.ctrlKey||e.altKey) return;
+  if(e.key==='ArrowRight'||e.key==='ArrowDown'){ e.preventDefault(); tune(cur+1,true); }
+  else if(e.key==='ArrowLeft'||e.key==='ArrowUp'){ e.preventDefault(); tune(cur-1,true); }
+  else if(e.key==='s'||e.key==='S') scan();
+  else if(e.key==='m'||e.key==='M') setView(document.body.classList.contains('map')?'dial':'map');
+});
+let rz; window.addEventListener('resize',()=>{ clearTimeout(rz); rz=setTimeout(()=>{ if(document.body.classList.contains('map')) drawMap(); },150); });
+setInterval(()=>{ buildRows(); if(document.body.classList.contains('map')) drawMap(); const s=STATIONS[cur]; if(!$('sLine').classList.contains('replay') && !$('sLine').classList.contains('off')) updateStatus(s,{}); else $('sLocal').textContent=wd(new Date(),s.tz)+' '+fmtLocal(new Date(),s.tz)+' in '+s.place; }, 30000);
+
+loadScript('https://www.youtube.com/iframe_api').catch(()=>{});
+setView(store.get('view')==='map'?'map':'dial');
+tune(cur,false);
+</script>
+</body>
+</html>

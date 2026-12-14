@@ -1,0 +1,1026 @@
+{
+ "_meta": {
+  "compiled": "2026-12-14",
+  "method": "Schedules derived from each channel's last ~14 YouTube live streams (start times, UTC). Embeds tested from a third-party origin (example.com) on 2026-12-14 ~15:30 UTC. Own streams tested with hls.js from the same origin.",
+  "days": "0=Sun ... 6=Sat, UTC weekday of the start time",
+  "embed_modes": "video = pinned YouTube video ID (24/7 streams); channel = youtube.com/embed/live_stream?channel=ID (works only when exactly one live is running); hls = station's own HLS via hls.js",
+  "decisions": {
+   "2026-12-14": "Nick: include ZBC, RTD, DD Nagaland, Coyhaique TV; include Xizang TV with a plain state-media note; keep thin weekly/3-day stations; allow labelled replays when a station is off air.",
+   "2026-12-14b": "Nick: widen to niche (rare languages, unexpected places); add rare-language set, unexpected-place set, Telefriuli, Vatican via YouTube embed; one dial with tags."
+  },
+  "replay": "Off-air YouTube stations embed youtube.com/embed/videoseries?list=UULV<channelId without UC> (past live streams, newest first). Tested on example.com: plays. Label with player.getVideoData().title via the IFrame API. Latest past live may be sport rather than news. HLS-only stations have no replay.",
+  "offair_detection": "channel embed shows 'This video is unavailable' when nothing is live: use the IFrame API onError (codes 100/101/150) to switch to the replay."
+ },
+ "stations": [
+  {
+   "id": "knr1",
+   "name": "KNR1",
+   "place": "Nuuk",
+   "country": "Greenland",
+   "lat": 64.18,
+   "lon": -51.72,
+   "tz": "America/Nuuk",
+   "lang": "Kalaallisut / Danish",
+   "owner": "Public (Government of Greenland)",
+   "mode": "video",
+   "yt_video": "xP4IQFTgVQU",
+   "yt_channel": "UCIjOAtv53RHerlfl98fZmcQ",
+   "always_on": true,
+   "notes": "24/7 since Aug 2026. Station warns some programmes may be blocked outside Greenland for rights reasons.",
+   "replay": true
+  },
+  {
+   "id": "knr2",
+   "name": "KNR2",
+   "place": "Nuuk",
+   "country": "Greenland",
+   "lat": 64.18,
+   "lon": -51.72,
+   "tz": "America/Nuuk",
+   "lang": "Kalaallisut / Danish",
+   "owner": "Public (Government of Greenland)",
+   "mode": "video",
+   "yt_video": "EKO4NOyPjPA",
+   "yt_channel": "UCIjOAtv53RHerlfl98fZmcQ",
+   "always_on": true,
+   "notes": "24/7 since Sep 2026. Channel runs two lives at once, so the channel embed fails: pin video IDs.",
+   "replay": true
+  },
+  {
+   "id": "cbcnorth",
+   "name": "CBC North",
+   "place": "Iqaluit",
+   "country": "Nunavut, Canada",
+   "lat": 63.75,
+   "lon": -68.52,
+   "tz": "America/Iqaluit",
+   "lang": "English / Inuktitut",
+   "owner": "Public (CBC)",
+   "mode": "video",
+   "yt_video": "KK-o-idbQho",
+   "yt_channel": "UCpzH4FR5BRq5L_CejdDrW2A",
+   "always_on": true,
+   "notes": "'CBC News LIVE: North' 24/7 since Nov 2025. Igalaaq (Inuktitut news) Mon-Fri 22:30 UTC and Northbeat 23:40 UTC stream separately; not embeddable by channel while the 24/7 runs.",
+   "replay": true
+  },
+  {
+   "id": "uvagut",
+   "name": "Uvagut TV",
+   "place": "Igloolik",
+   "country": "Nunavut, Canada",
+   "lat": 69.38,
+   "lon": -81.8,
+   "tz": "America/Iqaluit",
+   "lang": "Inuktitut / Inuinnaqtun",
+   "owner": "Non-profit (Nunavut Independent Television Network); CRTC-licensed, in Canada's basic TV package since 2024",
+   "mode": "channel",
+   "yt_channel": "UCDexmZc8wzI8Q2SvcDBMLOg",
+   "windows": [
+    {
+     "days": [
+      2,
+      3,
+      4,
+      5
+     ],
+     "utc": "18:00",
+     "min": 50
+    }
+   ],
+   "notes": "Weekday lunchtime regional show. Own HLS needs a referrer header, so not usable.",
+   "replay": true
+  },
+  {
+   "id": "nvk",
+   "name": "NVK Sakha",
+   "place": "Yakutsk",
+   "country": "Sakha Republic, Russia",
+   "lat": 62.03,
+   "lon": 129.73,
+   "tz": "Asia/Yakutsk",
+   "lang": "Sakha / Russian",
+   "owner": "Regional public (Republic of Sakha)",
+   "mode": "hls",
+   "hls": "https://live-saha.cdnvideo.ru/saha/saha/playlist.m3u8",
+   "always_on": "unconfirmed",
+   "notes": "Played 1080p at 00:30 Yakutsk time. iptv-org flags it 'not 24/7': hours to confirm. YouTube channel dormant since 2024."
+  },
+  {
+   "id": "sever",
+   "name": "Sever TV",
+   "place": "Naryan-Mar",
+   "country": "Nenets Okrug, Russia",
+   "lat": 67.64,
+   "lon": 53.0,
+   "tz": "Europe/Moscow",
+   "lang": "Russian / Nenets",
+   "owner": "Regional (Nenets Autonomous Okrug)",
+   "mode": "hls",
+   "hls": "https://2vko9pchwon.a.trbcdn.net/livemaster/8ilgc_cw63ucn03p.smil/playlist.m3u8",
+   "always_on": "unconfirmed",
+   "notes": "Played 720p. Ownership and hours to confirm."
+  },
+  {
+   "id": "kvf",
+   "name": "KVF",
+   "place": "Tórshavn",
+   "country": "Faroe Islands",
+   "lat": 62.01,
+   "lon": -6.77,
+   "tz": "Atlantic/Faroe",
+   "lang": "Faroese",
+   "owner": "Public (Kringvarp Føroya)",
+   "mode": "hls",
+   "hls": "https://w-live-edge1.kringvarp.fo/uttanlands/_definst_/smil:uttanlands.smil/playlist.m3u8",
+   "always_on": "unconfirmed",
+   "notes": "'Uttanlands' (abroad) feed, 240p. Played at 14:30 local. Hours to confirm."
+  },
+  {
+   "id": "mnb",
+   "name": "MNB",
+   "place": "Ulaanbaatar",
+   "country": "Mongolia",
+   "lat": 47.92,
+   "lon": 106.92,
+   "tz": "Asia/Ulaanbaatar",
+   "lang": "Mongolian",
+   "owner": "Public (Mongolian National Broadcaster)",
+   "mode": "channel",
+   "yt_channel": "UCwtT_d7LZ8BJpiDXHV5RaAw",
+   "windows": [
+    {
+     "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "utc": "12:00",
+     "min": 60
+    }
+   ],
+   "notes": "'Tsagiin Khurd' 20:00 news daily; extra morning lives on some days. Own HLS passes CORS but segments load far too slowly from the US.",
+   "replay": true
+  },
+  {
+   "id": "bbs",
+   "name": "BBS",
+   "place": "Thimphu",
+   "country": "Bhutan",
+   "lat": 27.47,
+   "lon": 89.64,
+   "tz": "Asia/Thimphu",
+   "lang": "Dzongkha / English",
+   "owner": "Public (Bhutan Broadcasting Service)",
+   "mode": "channel",
+   "yt_channel": "UCzZIEQX2fWAmsvztJjIb7eA",
+   "windows": [
+    {
+     "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "utc": "12:00",
+     "min": 300
+    }
+   ],
+   "notes": "Evening news and current affairs block, about 5 hours from 18:00 local. Parliament sessions some mornings.",
+   "replay": true
+  },
+  {
+   "id": "psm",
+   "name": "PSM News",
+   "place": "Malé",
+   "country": "Maldives",
+   "lat": 4.18,
+   "lon": 73.51,
+   "tz": "Indian/Maldives",
+   "lang": "Dhivehi / English",
+   "owner": "Public (Public Service Media)",
+   "mode": "channel",
+   "yt_channel": "UCPbslqG3viZRaA8ARsk6yBg",
+   "windows": [
+    {
+     "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "utc": "03:30",
+     "min": 25
+    },
+    {
+     "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "utc": "08:00",
+     "min": 25
+    },
+    {
+     "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "utc": "09:00",
+     "min": 25
+    },
+    {
+     "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "utc": "14:00",
+     "min": 90
+    },
+    {
+     "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "utc": "16:00",
+     "min": 25
+    },
+    {
+     "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "utc": "17:00",
+     "min": 25
+    },
+    {
+     "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "utc": "19:00",
+     "min": 25
+    }
+   ],
+   "notes": "Hourly-style bulletins (#Ngekhabaru = N o'clock news), English News 13:00 and 19:00 local. TVM is the same organisation: dropped as a duplicate.",
+   "replay": true
+  },
+  {
+   "id": "tcv",
+   "name": "TCV",
+   "place": "Praia",
+   "country": "Cape Verde",
+   "lat": 14.93,
+   "lon": -23.51,
+   "tz": "Atlantic/Cape_Verde",
+   "lang": "Portuguese / Kriolu",
+   "owner": "Public (RTC)",
+   "mode": "channel",
+   "yt_channel": "UCE8NLIaNMwDy-LKUTcCU-5g",
+   "windows": [
+    {
+     "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "utc": "14:00",
+     "min": 70
+    },
+    {
+     "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "utc": "21:00",
+     "min": 75
+    }
+   ],
+   "notes": "Jornal da Tarde 13:00 local, Jornal da Noite 20:00 local.",
+   "replay": true
+  },
+  {
+   "id": "mbc",
+   "name": "MBC",
+   "place": "Port Louis",
+   "country": "Mauritius",
+   "lat": -20.16,
+   "lon": 57.5,
+   "tz": "Indian/Mauritius",
+   "lang": "French / Creole",
+   "owner": "Public (Mauritius Broadcasting Corporation)",
+   "mode": "channel",
+   "yt_channel": "UCahkGh2kwtpnZQTtcJECxOQ",
+   "windows": [
+    {
+     "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "utc": "15:30",
+     "min": 35
+    }
+   ],
+   "notes": "Le 19h30 nightly. A 15:00 UTC slot appears some days.",
+   "replay": true
+  },
+  {
+   "id": "mayotte",
+   "name": "Mayotte la 1ère",
+   "place": "Mamoudzou",
+   "country": "Mayotte",
+   "lat": -12.78,
+   "lon": 45.23,
+   "tz": "Indian/Mayotte",
+   "lang": "French / Shimaore",
+   "owner": "Public (France Télévisions)",
+   "mode": "channel",
+   "yt_channel": "UCBpatvFjRRxFt03q8tNf7UA",
+   "windows": [
+    {
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "utc": "04:00",
+     "min": 57
+    }
+   ],
+   "notes": "La Matinale, 07:00 local, weekdays. Occasional afternoon sport and specials.",
+   "replay": true
+  },
+  {
+   "id": "fueguina",
+   "name": "TV Pública Fueguina",
+   "place": "Ushuaia",
+   "country": "Tierra del Fuego, Argentina",
+   "lat": -54.8,
+   "lon": -68.3,
+   "tz": "America/Argentina/Ushuaia",
+   "lang": "Spanish",
+   "owner": "Provincial public broadcaster",
+   "mode": "channel",
+   "yt_channel": "UCCFKUBNqgjkHGYgfviH_Czw",
+   "windows": [
+    {
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "utc": "23:00",
+     "min": 60
+    }
+   ],
+   "notes": "Noticiero Edición Central 20:00 local. Local futsal and talk shows most weekends.",
+   "replay": true
+  },
+  {
+   "id": "vbtc",
+   "name": "VBTC",
+   "place": "Port Vila",
+   "country": "Vanuatu",
+   "lat": -17.73,
+   "lon": 168.32,
+   "tz": "Pacific/Efate",
+   "lang": "Bislama / English / French",
+   "owner": "Public (Vanuatu Broadcasting & Television Corporation)",
+   "mode": "channel",
+   "yt_channel": "UC_vbZMXxht-JlfypSW6vBsQ",
+   "windows": [
+    {
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "utc": "01:00",
+     "min": 8
+    },
+    {
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "utc": "08:00",
+     "min": 22
+    }
+   ],
+   "notes": "Mid-day news 12:00 and 7pm news 19:00 local. A second VBTC channel streams talkback shows and Parliament.",
+   "replay": true
+  },
+  {
+   "id": "tvwan",
+   "name": "TVWAN",
+   "place": "Port Moresby",
+   "country": "Papua New Guinea",
+   "lat": -9.44,
+   "lon": 147.18,
+   "tz": "Pacific/Port_Moresby",
+   "lang": "English / Tok Pisin",
+   "owner": "Private (Digicel PNG) - to confirm",
+   "mode": "channel",
+   "yt_channel": "UCPLECk9Uw7HATirXNnPr6lw",
+   "windows": [
+    {
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "utc": "02:00",
+     "min": 12
+    },
+    {
+     "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "utc": "08:00",
+     "min": 45
+    }
+   ],
+   "notes": "Midday and 6pm news.",
+   "replay": true
+  },
+  {
+   "id": "emtv",
+   "name": "EMTV",
+   "place": "Port Moresby",
+   "country": "Papua New Guinea",
+   "lat": -9.44,
+   "lon": 147.18,
+   "tz": "Pacific/Port_Moresby",
+   "lang": "English",
+   "owner": "State-owned (Telikom PNG, via Media Niugini Ltd)",
+   "mode": "channel",
+   "yt_channel": "UCuY44m-cD124oITaNkBtsLA",
+   "windows": [
+    {
+     "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "utc": "08:00",
+     "min": 60
+    }
+   ],
+   "notes": "National 6pm news daily.",
+   "replay": true
+  },
+  {
+   "id": "kuam",
+   "name": "KUAM",
+   "place": "Hagåtña",
+   "country": "Guam",
+   "lat": 13.47,
+   "lon": 144.75,
+   "tz": "Pacific/Guam",
+   "lang": "English",
+   "owner": "Private (Pacific Telestations)",
+   "mode": "channel",
+   "yt_channel": "UCew_4g9aQ7xi1iGQOgHaYtQ",
+   "windows": [
+    {
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "utc": "08:00",
+     "min": 60
+    },
+    {
+     "days": [
+      6
+     ],
+     "utc": "08:00",
+     "min": 30
+    }
+   ],
+   "notes": "KUAM News 6pm local, Monday to Saturday (UTC days shown).",
+   "replay": true
+  },
+  {
+   "id": "ddandaman",
+   "name": "DD Andaman",
+   "place": "Sri Vijaya Puram",
+   "country": "Andaman & Nicobar Islands, India",
+   "lat": 11.62,
+   "lon": 92.73,
+   "tz": "Asia/Kolkata",
+   "lang": "Hindi",
+   "owner": "Public (Doordarshan)",
+   "mode": "channel",
+   "yt_channel": "UC7M7HberHiSWJeSe8MEg94w",
+   "windows": [
+    {
+     "days": [
+      1,
+      3,
+      5
+     ],
+     "utc": "12:30",
+     "min": 30
+    }
+   ],
+   "notes": "Live phone-in programme 18:00 local, Mon/Wed/Fri. Thin: candidate to drop.",
+   "replay": true
+  },
+  {
+   "id": "rtpacores",
+   "name": "RTP Açores",
+   "place": "Ponta Delgada",
+   "country": "Azores, Portugal",
+   "lat": 37.74,
+   "lon": -25.67,
+   "tz": "Atlantic/Azores",
+   "lang": "Portuguese",
+   "owner": "Public (RTP)",
+   "mode": "channel",
+   "yt_channel": "UCJsOzNWWAJ7BDuVFE8OLCZA",
+   "windows": [
+    {
+     "days": [
+      2
+     ],
+     "utc": "21:40",
+     "min": 135
+    }
+   ],
+   "notes": "Weekly Tuesday evening shows (Mal-Amanhados, De Cá P'ra Lá) plus some Saturday events. Weekly only: tiebreaker.",
+   "replay": true
+  },
+  {
+   "id": "caledonia",
+   "name": "Caledonia",
+   "place": "Koné",
+   "country": "New Caledonia (Province Nord)",
+   "lat": -21.06,
+   "lon": 164.85,
+   "tz": "Pacific/Noumea",
+   "lang": "French",
+   "owner": "Semi-public (STR, a company created and funded by Province Nord)",
+   "mode": "channel",
+   "yt_channel": "UCdX2FGu9cQ0HwKRnymkulcw",
+   "windows": [
+    {
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "utc": "07:00",
+     "min": 20
+    }
+   ],
+   "notes": "Le JT 18:00 local weekdays, but no live since 4 Dec 2026. Station has had funding crises (2025 closure threat). Watch: may have stopped.",
+   "replay": true
+  },
+  {
+   "id": "zbc",
+   "name": "ZBC",
+   "place": "Zanzibar City",
+   "country": "Zanzibar, Tanzania",
+   "lat": -6.16,
+   "lon": 39.19,
+   "tz": "Africa/Dar_es_Salaam",
+   "lang": "Swahili",
+   "owner": "Public (Zanzibar Broadcasting Corporation)",
+   "mode": "channel",
+   "yt_channel": "UC7TIgRs46Y-1R7tGLWytiKg",
+   "windows": [
+    {
+     "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "utc": "03:00",
+     "min": 180
+    },
+    {
+     "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "utc": "10:00",
+     "min": 55
+    },
+    {
+     "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "utc": "13:00",
+     "min": 100
+    },
+    {
+     "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "utc": "15:00",
+     "min": 60
+    },
+    {
+     "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "utc": "17:15",
+     "min": 60
+    }
+   ],
+   "notes": "Several live programmes a day incl. Dau la Habari. Pattern from one week: windows approximate.",
+   "replay": true
+  },
+  {
+   "id": "rtd",
+   "name": "RTD",
+   "place": "Djibouti City",
+   "country": "Djibouti",
+   "lat": 11.59,
+   "lon": 43.15,
+   "tz": "Africa/Djibouti",
+   "lang": "French / Somali / Afar / Arabic",
+   "owner": "Public (Radio Télévision de Djibouti)",
+   "mode": "video",
+   "yt_video": "LbUB5TJlkDg",
+   "yt_channel": "UCB0NxICFmGabAalD46J2i4A",
+   "always_on": true,
+   "notes": "'RTD en Direct 24h/24' since 12 Dec 2026; earlier the channel ran shorter lives, so the video ID may rotate.",
+   "replay": true
+  },
+  {
+   "id": "ddnagaland",
+   "name": "DD Nagaland",
+   "place": "Kohima",
+   "country": "Nagaland, India",
+   "lat": 25.67,
+   "lon": 94.11,
+   "tz": "Asia/Kolkata",
+   "lang": "English / Nagamese / Hindi",
+   "owner": "Public (Doordarshan)",
+   "mode": "hls",
+   "hls": "https://d2lk5u59tns74c.cloudfront.net/out/v1/29c92e0bef954a6d9b0908d1be29c1f0/index.m3u8",
+   "always_on": true,
+   "notes": "24/7 own stream, 384x216."
+  },
+  {
+   "id": "xizang",
+   "name": "Xizang TV (Tibetan)",
+   "place": "Lhasa",
+   "country": "Tibet (Xizang), China",
+   "lat": 29.65,
+   "lon": 91.12,
+   "tz": "Asia/Shanghai",
+   "lang": "Tibetan",
+   "owner": "Chinese state broadcaster for Tibet",
+   "mode": "hls",
+   "hls": "https://live.vtibet.cn/live/ZYWS20261016.stream.m3u8",
+   "always_on": true,
+   "notes": "24/7 1080p. Card states plainly that it is the Chinese state broadcaster in Tibet. URL embeds a date (20261016) and may rotate: check monthly."
+  },
+  {
+   "id": "coyhaique",
+   "name": "Coyhaique TV",
+   "place": "Coyhaique",
+   "country": "Aysén, Chile",
+   "lat": -45.57,
+   "lon": -72.07,
+   "tz": "America/Santiago",
+   "lang": "Spanish",
+   "owner": "Local web-streaming outlet",
+   "mode": "channel",
+   "yt_channel": "UCPpCkFlzRoe9mFAR4bLKcVQ",
+   "windows": [
+    {
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "utc": "12:00",
+     "min": 270
+    }
+   ],
+   "notes": "Weekday morning show from 09:00 local. Web outlet rather than a licensed broadcaster (Nick approved, 14 Dec).",
+   "replay": true
+  },
+  {
+   "id": "etb1",
+   "name": "ETB1 ON",
+   "place": "Bilbao",
+   "country": "Basque Country, Spain",
+   "lat": 43.26,
+   "lon": -2.93,
+   "tz": "Europe/Madrid",
+   "lang": "Basque",
+   "owner": "Public (EITB)",
+   "mode": "video",
+   "yt_video": "5nfH4RVu4fc",
+   "yt_channel": "UCOHCRQDAr9HC5d59XvziJFQ",
+   "always_on": true,
+   "replay": true,
+   "notes": "24/7 since 18 Mar 2026. Channel also runs ETB2 ON (Spanish), so pin the video ID."
+  },
+  {
+   "id": "titv",
+   "name": "Taiwan Indigenous TV",
+   "place": "Taipei",
+   "country": "Taiwan",
+   "lat": 25.03,
+   "lon": 121.56,
+   "tz": "Asia/Taipei",
+   "lang": "Mandarin / Indigenous languages",
+   "owner": "Public (Indigenous Peoples Cultural Foundation)",
+   "mode": "hls",
+   "hls": "https://streamipcfapp.akamaized.net/live/_definst_/live_720/key_b1500.m3u8",
+   "always_on": true,
+   "notes": "Own stream 720p. YouTube news lives daily 03:58 and 10:58 UTC."
+  },
+  {
+   "id": "omrop",
+   "name": "Omrop Fryslân",
+   "place": "Leeuwarden",
+   "country": "Friesland, Netherlands",
+   "lat": 53.2,
+   "lon": 5.8,
+   "tz": "Europe/Amsterdam",
+   "lang": "West Frisian / Dutch",
+   "owner": "Regional public broadcaster",
+   "mode": "hls",
+   "hls": "https://s-d15f8b0b.b.cdn.bluebillywig.com/live/omropfryslan/f8f68bd5/index.m3u8",
+   "always_on": "unconfirmed",
+   "notes": "Own stream 720p; iptv-org flags it not 24/7."
+  },
+  {
+   "id": "ishtar",
+   "name": "Ishtar TV",
+   "place": "Ankawa",
+   "country": "Kurdistan Region, Iraq",
+   "lat": 36.23,
+   "lon": 43.99,
+   "tz": "Asia/Baghdad",
+   "lang": "Syriac (Neo-Aramaic) / Arabic / Kurdish",
+   "owner": "To confirm",
+   "mode": "hls",
+   "hls": "https://stream.ishtartv.com/live/iShtarHD/playlist.m3u8",
+   "always_on": true,
+   "notes": "Own stream 1080p, slow to start (~20 s)."
+  },
+  {
+   "id": "telearuba",
+   "name": "Telearuba",
+   "place": "Oranjestad",
+   "country": "Aruba",
+   "lat": 12.52,
+   "lon": -70.03,
+   "tz": "America/Aruba",
+   "lang": "Papiamento",
+   "owner": "To confirm",
+   "mode": "channel",
+   "yt_channel": "UCBLSpFBLddt-sfMBSQZS1Nw",
+   "windows": [
+    {
+     "days": [
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "utc": "00:00",
+     "min": 30
+    }
+   ],
+   "replay": true,
+   "notes": "Telenoticia 20:00 local weeknights, scheduled in advance on YouTube."
+  },
+  {
+   "id": "telefriuli",
+   "name": "Telefriuli",
+   "place": "Udine",
+   "country": "Friuli, Italy",
+   "lat": 46.06,
+   "lon": 13.24,
+   "tz": "Europe/Rome",
+   "lang": "Italian / Friulian",
+   "owner": "Private",
+   "mode": "hls",
+   "hls": "https://5757bf2aa08e42248fb9b9d620f5d900.msvdn.net/live/S11646715/pE3ax0lT0rBd/playlist.m3u8",
+   "always_on": true,
+   "notes": "Own stream 1080p. Mostly Italian (Nick approved, 14 Dec)."
+  },
+  {
+   "id": "tvmonaco",
+   "name": "TV Monaco",
+   "place": "Monaco",
+   "country": "Monaco",
+   "lat": 43.74,
+   "lon": 7.42,
+   "tz": "Europe/Monaco",
+   "lang": "French",
+   "owner": "To confirm",
+   "mode": "hls",
+   "hls": "https://production-fast-mcrtv.content.okast.tv/channels/2116dc08-1959-465d-857f-3619daefb66b/b702b2b9-aebd-436c-be69-2118f56f3d86/master.m3u8",
+   "always_on": true,
+   "notes": "Own stream 720p. YouTube lives weekdays ~17:00 UTC."
+  },
+  {
+   "id": "andorra",
+   "name": "Andorra TV",
+   "place": "Andorra la Vella",
+   "country": "Andorra",
+   "lat": 42.51,
+   "lon": 1.53,
+   "tz": "Europe/Andorra",
+   "lang": "Catalan",
+   "owner": "Public (RTVA)",
+   "mode": "hls",
+   "hls": "https://livesg1.rtva.hiway.media/11a6d6f4-ee13-47c7-9c27-7313cf5424e2/manifest.m3u8",
+   "always_on": true,
+   "notes": "Own stream 480p."
+  },
+  {
+   "id": "grt",
+   "name": "GRT",
+   "place": "Comrat",
+   "country": "Gagauzia, Moldova",
+   "lat": 46.3,
+   "lon": 28.66,
+   "tz": "Europe/Chisinau",
+   "lang": "Gagauz / Russian / Romanian",
+   "owner": "Public (Gagauz autonomy)",
+   "mode": "channel",
+   "yt_channel": "UCpCTqP19uRb7wqx6WBn0owA",
+   "windows": [
+    {
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "utc": "12:00",
+     "min": 55
+    }
+   ],
+   "replay": true,
+   "notes": "Weekday studio talk show (often in Russian) plus Gagauz-language assembly sessions and events."
+  },
+  {
+   "id": "arigus",
+   "name": "Arig Us",
+   "place": "Ulan-Ude",
+   "country": "Buryatia, Russia",
+   "lat": 51.83,
+   "lon": 107.6,
+   "tz": "Asia/Irkutsk",
+   "lang": "Russian",
+   "owner": "To confirm",
+   "mode": "channel",
+   "yt_channel": "UCSmLvCzfixngrlFM6p2SQIA",
+   "windows": [
+    {
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "utc": "11:30",
+     "min": 27
+    }
+   ],
+   "replay": true,
+   "notes": "Vostochny Express weekday news 19:30 local."
+  },
+  {
+   "id": "vatican",
+   "name": "Vatican Media",
+   "place": "Vatican City",
+   "country": "Holy See",
+   "lat": 41.9,
+   "lon": 12.45,
+   "tz": "Europe/Rome",
+   "lang": "Italian / various",
+   "owner": "Holy See (Dicastery for Communication)",
+   "mode": "video",
+   "yt_video": "r6_6NNEwFgg",
+   "yt_channel": "UC7E-LYc1wivk33iyt5bR5zQ",
+   "always_on": true,
+   "replay": true,
+   "notes": "24/7 since 2 Dec 2026. Description says third-party use of images needs permission; included via their own embed (Nick approved, 14 Dec)."
+  }
+ ],
+ "tiebreakers": [],
+ "dropped": "Falklands FITV, Cook Islands, Niue, Solomon Islands SIBC, Imparja, Television Tonga, Nauru, Palau, KSPN Saipan, DD Ladakh (no live tab or uploads only); Antenne Réunion, Mai TV, TV3 Samoa, Yakutia 24, ASTV Sakhalin, Bougainville TV, KUAC, ORTC, Pamir TV, Nanoq, Mata o te Rapa Nui (dormant); TNTV, Polynésie/NC/SPM/Wallis la 1ère, SBC, KVZK, KTOO, TV1 Samoa, ITV Patagonia, Tonga TBC, Aysén TV (events only); EFKS (church channel); TVM (duplicate of PSM)"
+}
