@@ -109,9 +109,11 @@ body.map .mapbox{display:block}
 .pin.l{flex-direction:row-reverse}
 .pin.u{flex-direction:column-reverse;gap:2px}
 .pin.d{flex-direction:column;gap:2px}
-.tg{display:inline-block;font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.1em;padding:1px 6px;border-radius:3px;margin-left:8px;vertical-align:2px;border:1px solid currentColor;white-space:nowrap}
-.tg.edge{color:var(--teal)}.tg.tongue{color:#e59cc1}.tg.odd{color:#a9b8ff}
-.row .t b .tg{margin-left:6px}
+.tg,.row .t .tg{display:inline-block;width:auto;font-family:var(--mono);font-size:9px;font-weight:500;letter-spacing:.12em;line-height:1;padding:3px 5px 2px;border-radius:3px;margin-left:8px;vertical-align:3px;white-space:nowrap;overflow:visible}
+.tg.edge,.row .t .tg.edge{color:#8fd3c0;background:rgba(143,211,192,.12)}
+.tg.tongue,.row .t .tg.tongue{color:#eaa6c8;background:rgba(229,156,193,.13)}
+.tg.odd,.row .t .tg.odd{color:#b3c0ff;background:rgba(169,184,255,.13)}
+.tuned .n .tg{vertical-align:4px}
 .pin.q .pl{display:none}
 .pin.q:hover .pl,.pin.q:focus-visible .pl,.pin.q[aria-current="true"] .pl{display:block}
 .legend{display:flex;gap:16px;flex-wrap:wrap;font-family:var(--mono);font-size:12px;color:var(--mute);margin:10px 6px 0}
@@ -353,7 +355,7 @@ function showCard(s, line, cls){
   $('slot').appendChild(c); return c;
 }
 function ytSrc(path, extra){
-  const p=new URLSearchParams(Object.assign({autoplay:'1', mute:sound?'0':'1', playsinline:'1', rel:'0', enablejsapi:'1', origin:location.origin}, extra||{}));
+  const p=new URLSearchParams(Object.assign({autoplay:'1', mute:'1', playsinline:'1', rel:'0', enablejsapi:'1', origin:location.origin}, extra||{}));
   return 'https://www.youtube.com/embed/'+path+'?'+p;
 }
 function mountYT(src, my, onFail, onPlay){
@@ -365,8 +367,8 @@ function mountYT(src, my, onFail, onPlay){
   whenYT(()=>{
     if(my!==token) return;
     player=new YT.Player('yt',{events:{
-      onReady:e=>{ if(sound){ try{e.target.unMute()}catch(_){} } },
-      onStateChange:e=>{ if(my!==token) return; if(e.data===1||e.data===3){ if(!started){ started=true; clearTimeout(watchdog); loading.remove(); onPlay&&onPlay(); } } },
+      onReady:e=>{ applySound(); },
+      onStateChange:e=>{ if(my!==token) return; if(e.data===1||e.data===3){ if(!started){ started=true; clearTimeout(watchdog); loading.remove(); applySound(); onPlay&&onPlay(); } } },
       onError:e=>{ if(my===token && !started){ clearTimeout(watchdog); onFail('err'+e.data); } }
     }});
   });
@@ -390,11 +392,11 @@ function noSignal(s, my){
 }
 function playHLS(s, my){
   setBadge('live','LIVE');
-  const v=document.createElement('video'); v.muted=!sound; v.autoplay=true; v.playsInline=true; v.controls=false; v.setAttribute('playsinline','');
+  const v=document.createElement('video'); v.muted=true; v.autoplay=true; v.playsInline=true; v.controls=false; v.setAttribute('playsinline','');
   $('slot').appendChild(v);
   const loading=showCard(s,'TUNING…','static');
   let started=false;
-  const ok=()=>{ if(my===token && !started){ started=true; clearTimeout(watchdog); loading.remove(); } };
+  const ok=()=>{ if(my===token && !started){ started=true; clearTimeout(watchdog); loading.remove(); applySound(); } };
   v.addEventListener('playing', ok);
   watchdog=setTimeout(()=>{ if(my===token && !started) noSignal(s,my); }, 30000);
   const go=()=>{
@@ -450,11 +452,22 @@ function updateStatus(s, o){
 
 // ---------- controls ----------
 function scan(){ const now=new Date(); for(let k=1;k<=STATIONS.length;k++){ const j=(cur+k)%STATIONS.length; if(state(STATIONS[j],now).k==='on'){ tune(j,true); return; } } }
-function setSound(on){
+// Sound is one setting for the whole set: players always start muted (so autoplay is allowed) and are unmuted
+// straight after if sound is on. Muting or unmuting inside YouTube's own player is picked up and carried over too.
+let soundApplied = 0;
+function applySound(){
+  soundApplied = Date.now();
+  if(player){ try{ sound ? player.unMute() : player.mute(); }catch(e){} }
+  const v=$('slot').querySelector('video'); if(v){ v.muted=!sound; if(sound) v.play().catch(()=>{ v.muted=true; v.play().catch(()=>{}); }); }
+}
+setInterval(()=>{
+  if(!player || typeof player.isMuted!=='function' || Date.now()-soundApplied<2500) return;
+  try{ const on=!player.isMuted(); if(on!==sound) setSound(on, true); }catch(e){}
+}, 1000);
+function setSound(on, fromPlayer){
   sound=on; const b=$('snd'); b.setAttribute('aria-pressed',on); b.setAttribute('aria-label', on?'Sound on. Turn sound off':'Sound off. Turn sound on');
   $('sndWave').setAttribute('d', on?'M16 8a5 5 0 0 1 0 8M18.5 5.5a8.5 8.5 0 0 1 0 13':'M16 9l5 6M21 9l-5 6');
-  if(player){ try{ on?player.unMute():player.mute(); }catch(e){} }
-  const v=$('slot').querySelector('video'); if(v){ v.muted=!on; if(on) v.play().catch(()=>{}); }
+  if(!fromPlayer) applySound();
 }
 function setView(m){
   document.body.classList.toggle('map', m==='map'); store.set('view', m);
