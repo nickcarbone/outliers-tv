@@ -3,7 +3,7 @@
   "compiled": "2026-12-14",
   "method": "Schedules derived from each channel's last ~14 YouTube live streams (start times, UTC). Embeds tested from a third-party origin (example.com) on 2026-12-14 ~15:30 UTC. Own streams tested with hls.js from the same origin.",
   "days": "0=Sun ... 6=Sat, UTC weekday of the start time",
-  "embed_modes": "video = pinned YouTube video ID (24/7 streams); channel = youtube.com/embed/live_stream?channel=ID (works only when exactly one live is running); hls = station's own HLS via hls.js",
+  "embed_modes": "video = pinned YouTube video ID (24/7 streams), falling back to the channel embed if the ID has expired (yt_match: the title must match, for channels that run several lives); channel = youtube.com/embed/live_stream?channel=ID (works only when exactly one live is running); hls = station's own HLS via hls.js",
   "decisions": {
    "2026-12-14": "Nick: include ZBC, RTD, DD Nagaland, Coyhaique TV; include Xizang TV with a plain state-media note; keep thin weekly/3-day stations; allow labelled replays when a station is off air.",
    "2026-12-14b": "Nick: widen to niche (rare languages, unexpected places); add rare-language set, unexpected-place set, Telefriuli, Vatican via YouTube embed; one dial with tags."
@@ -24,6 +24,7 @@
    "owner": "Public (Government of Greenland)",
    "mode": "video",
    "yt_video": "xP4IQFTgVQU",
+   "yt_match": "KNR ?1",
    "yt_channel": "UCIjOAtv53RHerlfl98fZmcQ",
    "always_on": true,
    "notes": "24/7 since Aug 2026. Station warns some programmes may be blocked outside Greenland for rights reasons.",
@@ -41,6 +42,7 @@
    "owner": "Public (Government of Greenland)",
    "mode": "video",
    "yt_video": "EKO4NOyPjPA",
+   "yt_match": "KNR ?2",
    "yt_channel": "UCIjOAtv53RHerlfl98fZmcQ",
    "always_on": true,
    "notes": "24/7 since Sep 2026. Channel runs two lives at once, so the channel embed fails: pin video IDs.",
@@ -58,6 +60,7 @@
    "owner": "Public (CBC)",
    "mode": "video",
    "yt_video": "KK-o-idbQho",
+   "yt_match": "North",
    "yt_channel": "UCpzH4FR5BRq5L_CejdDrW2A",
    "always_on": true,
    "notes": "'CBC News LIVE: North' 24/7 since Nov 2025. Igalaaq (Inuktitut news) Mon-Fri 22:30 UTC and Northbeat 23:40 UTC stream separately; not embeddable by channel while the 24/7 runs.",
@@ -133,7 +136,7 @@
    "mode": "hls",
    "hls": "https://w-live-edge1.kringvarp.fo/uttanlands/_definst_/smil:uttanlands.smil/playlist.m3u8",
    "always_on": "unconfirmed",
-   "notes": "'Uttanlands' (abroad) feed, 240p. Played at 14:30 local. Hours to confirm."
+   "notes": "'Uttanlands' (abroad) feed, 240p. Played at 14:30 local. Hours to confirm. Shows a Faroese-language rights notice when a programme is blocked abroad (seen 22 Dec 2026)."
   },
   {
    "id": "mnb",
@@ -748,10 +751,10 @@
    "lang": "French / Somali / Afar / Arabic",
    "owner": "Public (Radio Télévision de Djibouti)",
    "mode": "video",
-   "yt_video": "LbUB5TJlkDg",
+   "yt_video": "_KdqCtBPjvg",
    "yt_channel": "UCB0NxICFmGabAalD46J2i4A",
    "always_on": true,
-   "notes": "'RTD en Direct 24h/24' since 12 Dec 2026; earlier the channel ran shorter lives, so the video ID may rotate.",
+   "notes": "'RTD en Direct 24h/24' since 12 Dec 2026; earlier the channel ran shorter lives, so the video ID may rotate: it had by 22 Dec 2026.",
    "replay": true
   },
   {
@@ -791,7 +794,7 @@
    "country": "Aysén, Chile",
    "lat": -45.57,
    "lon": -72.07,
-   "tz": "America/Santiago",
+   "tz": "America/Punta_Arenas",
    "lang": "Spanish",
    "owner": "Local web-streaming outlet",
    "mode": "channel",
@@ -809,7 +812,7 @@
      "min": 270
     }
    ],
-   "notes": "Weekday morning show from 09:00 local. Web outlet rather than a licensed broadcaster (Nick approved, 14 Dec).",
+   "notes": "Aysén keeps UTC-3 all year since 2025; America/Punta_Arenas has the same clock as the newer America/Coyhaique and works in older browsers. Weekday morning show from 09:00 local. Web outlet rather than a licensed broadcaster (Nick approved, 14 Dec).",
    "replay": true
   },
   {
@@ -824,6 +827,7 @@
    "owner": "Public (EITB)",
    "mode": "video",
    "yt_video": "5nfH4RVu4fc",
+   "yt_match": "ETB ?1",
    "yt_channel": "UCOHCRQDAr9HC5d59XvziJFQ",
    "always_on": true,
    "replay": true,
